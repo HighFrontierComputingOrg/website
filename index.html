@@ -184,6 +184,32 @@
             font-size: 0.875rem;
             flex-shrink: 0;
         }
+
+        /* Highway cards: ways into the sister project and partner archives */
+        .highway-card {
+            display: flex; flex-direction: column; min-height: 315px; padding: 1.75rem;
+            border: 1px solid transparent; border-radius: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .highway-card:hover { transform: translateY(-3px); box-shadow: 0 18px 35px -18px rgba(91, 44, 14, 0.3); }
+        .highway-card:focus-visible, .highway-card a:focus-visible { outline: 3px solid #005f86; outline-offset: 4px; }
+        .highway-card-primary {
+            border-color: #dfb389; border-top: 5px solid #bf5700; background: #fffdfa;
+            box-shadow: 0 18px 35px -24px rgba(130, 54, 4, 0.4);
+        }
+        .highway-card-secondary { border-color: #e2d7ca; background: #fffdfa; }
+        .highway-icon {
+            width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(191, 87, 0, 0.1); color: #bf5700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .highway-card:hover .highway-icon { background: #bf5700; color: #ffffff; }
+        .highway-logo {
+            height: 3rem; width: auto; max-width: 9rem; margin-bottom: 1rem;
+            object-fit: contain; object-position: left center; align-self: flex-start;
+        }
+        .highway-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 1.25rem; }
     </style>
 </head>
 <body class="bg-parchment text-charcoal antialiased">
@@ -201,10 +227,9 @@
             <!-- Desktop Nav -->
             <div class="hidden md:flex items-center gap-1">
                 <a href="#history" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">History</a>
-                <a href="#methods" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Methods</a>
-                <a href="#themes" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Themes</a>
+                <a href="#time-capsules" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Time Capsules</a>
                 <a href="#timeline" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Timeline</a>
-                <a href="#payoff" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Why It Matters</a>
+                <a href="#initiatives" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">Initiatives</a>
                 <a href="about.html" class="px-4 py-2 text-sm font-medium text-charcoal-light hover:text-burnt-orange transition-colors rounded-lg hover:bg-burnt-orange/5">About</a>
                 <a href="#read" class="ml-2 px-5 py-2 text-sm font-medium text-white btn-primary rounded-lg">Read More</a>
             </div>
@@ -228,10 +253,9 @@
             </button>
             <div class="mt-8 flex flex-col gap-2">
                 <a href="#history" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">History</a>
-                <a href="#methods" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Methods</a>
-                <a href="#themes" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Themes</a>
+                <a href="#time-capsules" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Time Capsules</a>
                 <a href="#timeline" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Timeline</a>
-                <a href="#payoff" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Why It Matters</a>
+                <a href="#initiatives" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">Initiatives</a>
                 <a href="about.html" class="px-4 py-3 text-charcoal hover:text-burnt-orange hover:bg-burnt-orange/5 rounded-lg transition-colors">About</a>
                 <a href="#read" class="mt-4 px-4 py-3 text-center text-white btn-primary rounded-lg">Read More</a>
             </div>
@@ -257,11 +281,11 @@
             </p>
 
             <div class="flex flex-wrap gap-4">
-                <a href="#methods" class="btn-primary px-8 py-4 text-white font-medium rounded-lg">
-                    The Methods
+                <a href="#time-capsules" class="btn-primary px-8 py-4 text-white font-medium rounded-lg">
+                    The Time Capsules
                 </a>
-                <a href="#history" class="btn-secondary px-8 py-4 text-burnt-orange font-medium rounded-lg">
-                    Read the History
+                <a href="#initiatives" class="btn-secondary px-8 py-4 text-burnt-orange font-medium rounded-lg">
+                    Initiatives
                 </a>
             </div>
         </div>
@@ -336,146 +360,75 @@
     </div>
 </section>
 
-<!-- Methods -->
-<section id="methods" class="py-24 md:py-32 bg-cream grid-pattern section-fade">
+<!-- Time Capsules: core projects and archives -->
+<section id="time-capsules" class="py-24 md:py-32 bg-cream grid-pattern section-fade">
     <div class="max-w-6xl mx-auto px-6">
         <div class="text-center mb-16">
-            <span class="tag bg-burnt-orange/10 text-burnt-orange font-mono uppercase rounded-full">The Algorithms</span>
-            <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-6 mb-4">Methods</h2>
+            <span class="tag bg-burnt-orange/10 text-burnt-orange font-mono uppercase rounded-full">The Models</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-6 mb-4">Time Capsules</h2>
             <p class="text-charcoal/60 max-w-2xl mx-auto text-lg">
-                Foundational methods, all built on basic linear algebra subprograms executed in hardware floating-point on the fastest machines available.
+                Computational models of refineries, heat and fluid flow, oil reservoirs, and the Earth's gravity field, all built on basic linear algebra subprograms executed in hardware floating-point on the fastest machines available. Each is explored in our sister project, the IBM CPC Time Capsule.
             </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="group p-6 rounded-xl border border-transparent hover:border-burnt-orange/20 hover:bg-white transition-all">
-                <div class="number-marker mb-4">1</div>
-                <h3 class="font-serif text-lg font-semibold mb-1">Simplex</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <article class="highway-card highway-card-secondary">
+                <div class="highway-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-1">Simplex</h3>
                 <p class="font-mono text-xs text-burnt-orange mb-3">Linear Programming</p>
                 <p class="text-sm text-charcoal/70 leading-relaxed">
-                    George Dantzig on RAND's IBM CPC. Optimized refinery blending and logistics, and drove early industrial computing.
+                    <span class="font-medium text-charcoal">Refinery models.</span> George Dantzig on RAND's IBM CPC optimized refinery blending and logistics, and drove early industrial computing.
                 </p>
-            </div>
-
-            <div class="group p-6 rounded-xl border border-transparent hover:border-burnt-orange/20 hover:bg-white transition-all">
-                <div class="number-marker mb-4">2</div>
-                <h3 class="font-serif text-lg font-semibold mb-1">SOR</h3>
+                <div class="highway-card-links">
+                    <a href="https://github.com/HighFrontierComputingOrg/ibm-cpc/tree/main/simplex" target="_blank" rel="noopener" aria-label="Simplex in the IBM CPC Time Capsule" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Time Capsule</a>
+                </div>
+            </article>
+            <article class="highway-card highway-card-secondary">
+                <div class="highway-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-1">SOR</h3>
                 <p class="font-mono text-xs text-burnt-orange mb-3">Successive Over-Relaxation</p>
                 <p class="text-sm text-charcoal/70 leading-relaxed">
-                    David Young at TRW, then UT. Made iterative solving practical for aerospace, especially heat and fluid flow problems.
+                    <span class="font-medium text-charcoal">Heat and fluid-flow models.</span> David Young at TRW, then UT. Made iterative solving practical for aerospace, especially heat and fluid flow problems.
                 </p>
-            </div>
-
-            <div class="group p-6 rounded-xl border border-transparent hover:border-burnt-orange/20 hover:bg-white transition-all">
-                <div class="number-marker mb-4">3</div>
-                <h3 class="font-serif text-lg font-semibold mb-1">ADI</h3>
+                <div class="highway-card-links">
+                    <a href="https://github.com/HighFrontierComputingOrg/ibm-cpc/tree/main/sor" target="_blank" rel="noopener" aria-label="SOR in the IBM CPC Time Capsule" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Time Capsule</a>
+                </div>
+            </article>
+            <article class="highway-card highway-card-secondary">
+                <div class="highway-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-1">ADI</h3>
                 <p class="font-mono text-xs text-burnt-orange mb-3">Alternating Direction Implicit</p>
                 <p class="text-sm text-charcoal/70 leading-relaxed">
-                    Rachford, Peaceman, and Douglas at Exxon precursor Humble Oil, and later their colleague Mary Wheeler. Enabled subsurface reservoir simulation on early hardware, from the IBM CPC onward.
+                    <span class="font-medium text-charcoal">Reservoir models.</span> Rachford, Peaceman, and Douglas at Exxon precursor Humble Oil, and later their colleague Mary Wheeler. Enabled subsurface reservoir simulation on early hardware, from the IBM CPC onward.
                 </p>
-            </div>
-
-            <div class="group p-6 rounded-xl border border-transparent hover:border-burnt-orange/20 hover:bg-white transition-all">
-                <div class="number-marker mb-4">4</div>
-                <h3 class="font-serif text-lg font-semibold mb-1">Gravity Modeling</h3>
+                <div class="highway-card-links">
+                    <a href="https://github.com/HighFrontierComputingOrg/ibm-cpc/tree/main/adi" target="_blank" rel="noopener" aria-label="ADI in the IBM CPC Time Capsule" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Time Capsule</a>
+                </div>
+            </article>
+            <article class="highway-card highway-card-secondary">
+                <div class="highway-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-1">Gravity Modeling</h3>
                 <p class="font-mono text-xs text-burnt-orange mb-3">Satellite Geodesy &middot; Utopia</p>
                 <p class="text-sm text-charcoal/70 leading-relaxed">
-                    Byron Tapley, Bob Schutz, and the UT Orbit Processor, using satellites as test particles to map the Earth's gravity field.
+                    <span class="font-medium text-charcoal">Earth gravity models.</span> Byron Tapley, Bob Schutz, and the UT Orbit Processor, using satellites as test particles to map the Earth's gravity field.
                 </p>
-            </div>
+                <div class="highway-card-links">
+                    <a href="https://github.com/HighFrontierComputingOrg/ibm-cpc/tree/main/utopia" target="_blank" rel="noopener" aria-label="Gravity Modeling in the IBM CPC Time Capsule" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Time Capsule</a>
+                </div>
+            </article>
 
-            <div class="group p-6 rounded-xl border border-transparent hover:border-burnt-orange/20 hover:bg-white transition-all flex flex-col justify-center">
-                <svg class="w-8 h-8 text-burnt-orange mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-                </svg>
-                <p class="text-sm text-charcoal/70 leading-relaxed">
-                    Together they moved the field from rooms of human computers with desktop calculators to automated, hardware-integrated computational engineering and science.
-                </p>
-            </div>
         </div>
     </div>
 </section>
-
-<!-- Themes -->
-<section id="themes" class="py-24 md:py-32 section-fade">
-    <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <span class="tag bg-burnt-orange/10 text-burnt-orange font-mono uppercase rounded-full">Key Themes</span>
-            <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-6 mb-4">What Drove It</h2>
-            <p class="text-charcoal/60 max-w-2xl mx-auto text-lg">
-                Five forces that turned Texas into a computational powerhouse.
-            </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="card rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-burnt-orange/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-burnt-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
-                    </div>
-                    <span class="tag bg-charcoal/5 text-charcoal/60 font-mono uppercase rounded-full">Politics</span>
-                </div>
-                <h3 class="font-serif text-2xl font-semibold mb-4">National Priorities Enabled the Infrastructure</h3>
-                <p class="text-charcoal/70 leading-relaxed">
-                    Lyndon Johnson's influence and the 1958 Defense Education and NASA Acts channeled federal money into Texas, anchoring NASA in Houston and transforming UT Austin's engineering and computing programs within a decade.
-                </p>
-            </div>
-
-            <div class="card rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-burnt-orange/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-burnt-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4z"/></svg>
-                    </div>
-                    <span class="tag bg-charcoal/5 text-charcoal/60 font-mono uppercase rounded-full">People</span>
-                </div>
-                <h3 class="font-serif text-2xl font-semibold mb-4">A Knowledge-Transfer Pipeline</h3>
-                <p class="text-charcoal/70 leading-relaxed">
-                    Industry researchers spread real-world projects to the universities, bringing along Big Science methods and federal funding. David Young's move from TRW to found the UT Computation Center in 1958 is the archetype.
-                </p>
-            </div>
-
-            <div class="card rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-burnt-orange/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-burnt-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <span class="tag bg-charcoal/5 text-charcoal/60 font-mono uppercase rounded-full">Industry</span>
-                </div>
-                <h3 class="font-serif text-2xl font-semibold mb-4">Industry Computing</h3>
-                <p class="text-charcoal/70 leading-relaxed">
-                    The oil industry's need to solve blending and reservoir problems made companies like Exxon early major mainframe buyers, driving the commercial market's development and a Houston to Austin research corridor.
-                </p>
-            </div>
-
-            <div class="card rounded-2xl p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-burnt-orange/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-burnt-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                    </div>
-                    <span class="tag bg-charcoal/5 text-charcoal/60 font-mono uppercase rounded-full">Hardware</span>
-                </div>
-                <h3 class="font-serif text-2xl font-semibold mb-4">Hardware &amp; Linear Algebra Co-Evolved</h3>
-                <p class="text-charcoal/70 leading-relaxed">
-                    The push for numerical fidelity drove the fitful, contested adoption of hardware floating-point, from Zuse's wartime machines to the IBM 704, the zoo of incompatible formats, and eventually IEEE 754. UT's long association with the Minnesota tradition traces this history.<br>CDC 1604 &rarr; CDC 6600 &rarr; CDC Cyber &rarr; Cray X-MP
-                </p>
-            </div>
-
-            <div class="card rounded-2xl p-8 md:col-span-2">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-burnt-orange/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-burnt-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    </div>
-                    <span class="tag bg-charcoal/5 text-charcoal/60 font-mono uppercase rounded-full">Culture</span>
-                </div>
-                <h3 class="font-serif text-2xl font-semibold mb-4">Two Cultures, One Machine Room</h3>
-                <p class="text-charcoal/70 leading-relaxed">
-                    The 60-bit CDC world of Fortran and linear algebra, embodied in Utopia, now thrived alongside a new interactive, exploratory culture that arrived with timesharing and the DEC-10: AI research using Lisp, machine translation building on the strong German heritage in Texas, automatic program verification, and a vibrant student hacker community embodied in the Star Trek and Decwar game lineage. <strong>UT became the first ARPANET node in Texas in 1977.</strong>
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Timeline -->
 <section id="timeline" class="py-24 md:py-32 bg-charcoal text-white section-fade">
     <div class="max-w-4xl mx-auto px-6">
@@ -584,11 +537,11 @@
     </div>
 </section>
 
-<!-- Payoff / Why It Matters -->
-<section id="payoff" class="py-24 md:py-32 bg-cream grid-pattern section-fade">
+<!-- Initiatives (why it matters) -->
+<section id="initiatives" class="py-24 md:py-32 bg-cream grid-pattern section-fade">
     <div class="max-w-6xl mx-auto px-6">
         <div class="text-center mb-16">
-            <span class="tag bg-burnt-orange/10 text-burnt-orange font-mono uppercase rounded-full">Why It Matters</span>
+            <span class="tag bg-burnt-orange/10 text-burnt-orange font-mono uppercase rounded-full">Initiatives</span>
             <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-6 mb-4">How Computational Modeling changed the World</h2>
             <p class="text-charcoal/60 max-w-2xl mx-auto text-lg">
                 Because these models were fundamentally computational linear algebra, they can be faithfully reconstructed, run, and explored. The machines, tools, methods, and beginner's textbook-style problems are all well-known.
@@ -607,6 +560,34 @@
             <p class="text-white/60 leading-relaxed">
                 Regardless of the source code's origin, the linear algebra, assembly code, and Fortran are effectively the same, so the models that changed whole industries and scientific fields can be reconstructed and run faithfully.
             </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-10">
+            <article class="highway-card highway-card-secondary">
+                <div class="highway-icon">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-1">IBM CPC</h3>
+                <p class="font-mono text-xs text-burnt-orange mb-3">Card-Programmed Electronic Calculator</p>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                    <span class="font-medium text-charcoal">The machine behind the models.</span> An overview, its principles of operation, and a design proposal for an emulator.
+                </p>
+                <div class="highway-card-links">
+                    <a href="https://github.com/HighFrontierComputingOrg/ibm-cpc/tree/main/cpc" target="_blank" rel="noopener" aria-label="IBM CPC in the IBM CPC Time Capsule" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Time Capsule</a>
+                </div>
+            </article>
+
+            <article class="highway-card highway-card-primary">
+                <img src="images/briscoe-center-logo.webp" alt="Briscoe Center for American History" class="highway-logo" width="96" height="48" loading="lazy">
+                <h3 class="font-serif text-xl font-semibold mb-1">Briscoe Center</h3>
+                <p class="font-mono text-xs text-burnt-orange mb-3">Our archival anchor &middot; UT Austin</p>
+                <p class="text-sm text-charcoal/70 leading-relaxed">
+                    The Dolph Briscoe Center for American History preserves the historical documents and photographic archives behind Texas and American history.
+                </p>
+                <div class="highway-card-links">
+                    <a href="https://briscoecenter.org" target="_blank" rel="noopener" aria-label="Visit the Briscoe Center for American History" class="btn-primary inline-block px-4 py-2.5 text-sm text-white font-medium rounded-lg border-2 border-transparent">Visit the Briscoe Center</a>
+                </div>
+            </article>
         </div>
 
         <blockquote class="bg-white rounded-2xl p-8 md:p-10 max-w-3xl mx-auto">
@@ -674,10 +655,9 @@
 
             <div class="flex flex-wrap justify-center gap-6 text-sm text-white/50">
                 <a href="#history" class="hover:text-white transition-colors">History</a>
-                <a href="#methods" class="hover:text-white transition-colors">Methods</a>
-                <a href="#themes" class="hover:text-white transition-colors">Themes</a>
+                <a href="#time-capsules" class="hover:text-white transition-colors">Time Capsules</a>
                 <a href="#timeline" class="hover:text-white transition-colors">Timeline</a>
-                <a href="#payoff" class="hover:text-white transition-colors">Why It Matters</a>
+                <a href="#initiatives" class="hover:text-white transition-colors">Initiatives</a>
                 <a href="about.html" class="hover:text-white transition-colors">About</a>
                 <a href="#read" class="hover:text-white transition-colors">Read More</a>
             </div>
